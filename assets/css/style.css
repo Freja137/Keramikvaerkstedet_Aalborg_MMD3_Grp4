@@ -178,10 +178,6 @@ h6 {
     overflow-y: auto;
 }
 
-.hero-forside {
-    --hero-image: url("../img/forside - hero.webp");
-}
-
 .mobile-nav.is-open {
     transform: translateX(0);
 }
@@ -400,6 +396,10 @@ body.menu-open {
 }
 
 /* Hero billeder */
+.hero-forside {
+    --hero-image: url("../img/forside - hero.webp");
+}
+
 .hero-workshops {
     --hero-image: url("../img/6b13f97805e2bc828b5a2b81.webp");
 }
