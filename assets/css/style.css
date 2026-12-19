@@ -30,7 +30,7 @@ body {
     flex-direction: column;
     font-family: var(--font-family);
     background-color: var(--sand);
-    background-image: url("../img/background-mobil.webp");
+    background-image: url("../img/background.webp");
     background-repeat: repeat;
 }
 
