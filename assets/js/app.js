@@ -13,6 +13,7 @@ createApp({
 
     data() {
         return {
+            accordionOpen: false,
             workshops: [
                 {
                     id: 81,

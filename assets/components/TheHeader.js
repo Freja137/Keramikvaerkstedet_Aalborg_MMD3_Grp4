@@ -1,7 +1,11 @@
 export default {
     setup() {
-        const { ref } = Vue;
+        const { ref, nextTick } = Vue;
+
         const menuOpen = ref(false);
+        const burgerButton = ref(null);
+        const closeButton = ref(null);
+
         const menuItems = [
             { name: 'Værksteder', link: 'vaerksteder.html' },
             { name: 'Medlemskab', link: 'medlemskab.html' },
@@ -9,83 +13,114 @@ export default {
             { name: 'Arrangementer & events', link: 'arrangementer_og_events.html' },
             { name: 'Om os', link: 'om_os.html' },
             { name: 'Keramik to-go', link: 'keramik_to_go.html' },
-            { name: 'Kontakt', link: 'kontakt.html' }
+            { name: 'Kontakt', link: 'kontakt.html' },
         ];
+
         const currentPage = window.location.pathname.split('/').pop();
-        function toggleMenu() {
-            menuOpen.value = !menuOpen.value;
-            document.body.classList.toggle(
-                'menu-open',
-                menuOpen.value
-            );
+
+        async function openMenu() {
+            menuOpen.value = true;
+            document.body.classList.add('menu-open');
+
+            await nextTick();
+            closeButton.value?.focus();
         }
+
+        function closeMenu() {
+            menuOpen.value = false;
+            document.body.classList.remove('menu-open');
+            burgerButton.value?.focus();
+        }
+
         return {
             menuOpen,
+            burgerButton,
+            closeButton,
             menuItems,
             currentPage,
-            toggleMenu
+            openMenu,
+            closeMenu,
         };
     },
+
     template: `
         <header class="header">
-            <!-- Logo -->
             <a href="index.html" class="header-logo">
-                <img src="./assets/img/BomærkeKomplekst_SimpeltType copy-kopi.svg"
-                     alt="Keramikværkstedet Aalborg logo">
+                <img
+                    src="./assets/img/BomærkeKomplekst_SimpeltType copy-kopi.svg"
+                    alt="Keramikværkstedet Aalborg logo"
+                >
             </a>
-            <!-- Tablet- og desktopnavigation -->
+
             <nav class="desktop-nav" aria-label="Hovednavigation">
                 <ul>
                     <li v-for="item in menuItems" :key="item.link">
-                        <a :href="item.link"
-                           :class="{ active: currentPage === item.link }"
-                           :aria-current="currentPage === item.link ? 'page' : null">
+                        <a
+                            :href="item.link"
+                            :class="{ active: currentPage === item.link }"
+                            :aria-current="currentPage === item.link ? 'page' : null"
+                        >
                             {{ item.name }}
                         </a>
                     </li>
                 </ul>
             </nav>
-            <!-- Burgermenuikon -->
-            <button class="burger-menu"
-                    @click="toggleMenu"
-                    :aria-expanded="menuOpen"
-                    aria-controls="mobile-nav"
-                    aria-label="Åbn menu">
+
+            <button
+                ref="burgerButton"
+                class="burger-menu"
+                type="button"
+                aria-label="Åbn menu"
+                aria-controls="mobile-nav"
+                :aria-expanded="menuOpen"
+                @click="openMenu"
+            >
                 <i class="fa-solid fa-bars" aria-hidden="true"></i>
             </button>
-            <!-- Overlay -->
-            <div class="menu-overlay"
-                 :class="{ 'is-open': menuOpen }"
-                 @click="toggleMenu">
-            </div>
-            <!-- Mobilnavigation -->
-            <nav id="mobile-nav"
-                 class="mobile-nav"
-                 :class="{ 'is-open': menuOpen }"
-                 :inert="!menuOpen"
-                 aria-label="Hovednavigation"
-                 @keydown.esc="toggleMenu">
-                <!-- Lukkeikon -->
-                <button class="close-menu"
-                        @click="toggleMenu"
-                        aria-label="Luk menu">
+
+            <div
+                class="menu-overlay"
+                :class="{ 'is-open': menuOpen }"
+                aria-hidden="true"
+                @click="closeMenu"
+            ></div>
+
+            <nav
+                id="mobile-nav"
+                class="mobile-nav"
+                aria-label="Mobilnavigation"
+                :class="{ 'is-open': menuOpen }"
+                :inert="!menuOpen"
+                @keydown.esc="closeMenu"
+            >
+                <button
+                    ref="closeButton"
+                    class="close-menu"
+                    type="button"
+                    aria-label="Luk menu"
+                    @click="closeMenu"
+                >
                     <i class="fa-solid fa-xmark" aria-hidden="true"></i>
                 </button>
-                <!-- Menupunkter -->
+
                 <ul>
                     <li v-for="item in menuItems" :key="item.link">
-                        <a :href="item.link"
-                           :class="{ active: currentPage === item.link }"
-                           :aria-current="currentPage === item.link ? 'page' : null">
+                        <a
+                            :href="item.link"
+                            :class="{ active: currentPage === item.link }"
+                            :aria-current="currentPage === item.link ? 'page' : null"
+                        >
                             {{ item.name }}
                         </a>
                     </li>
                 </ul>
-                <!-- Illustration -->
-                <img class="menu-illustration"
-                     src="./assets/img/Artboard_76.svg"
-                     alt="illustration er en keramikvase">
+
+                <img
+                    class="menu-illustration"
+                    src="./assets/img/Artboard_76.svg"
+                    alt=""
+                >
             </nav>
         </header>
-    `
+    `,
 };

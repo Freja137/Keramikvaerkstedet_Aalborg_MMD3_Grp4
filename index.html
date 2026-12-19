@@ -27,19 +27,17 @@
 
 				<!-- Generel accordion -->
 				<div class="accordion">
-					<details class="accordion-item">
-						<summary>Accordion</summary>
+					<details class="accordion-item" :open="accordionOpen">
+						<summary @click.prevent="accordionOpen = !accordionOpen">
+							Accordion
+						</summary>
+
 						<div class="accordion-content">
 							<p>Indhold...</p>
 						</div>
 					</details>
 				</div>
-
-			</div>
-
-
 		</main>
-
 		<the-footer></the-footer>
 	</div>
 </body>
