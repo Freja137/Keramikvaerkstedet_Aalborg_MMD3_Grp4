@@ -2,30 +2,39 @@
 <html lang="da">
 
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description"
-        content="Find din næste keramikworkshop hos Keramikværkstedet Aalborg. Udforsk forskellige teknikker, lær nyt og skab dine egne keramiske værker." />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Workshops | Keramikværkstedet Aalborg</title>
+    <meta name="description" content="Find din næste keramikworkshop hos Keramikværkstedet Aalborg.">
+
     <link rel="icon" type="image/svg+xml" href="./assets/img/blue_window_icon.svg">
-    <link rel="stylesheet" href="./assets/css/style.css" />
+    <link rel="stylesheet" href="./assets/css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
     <script src="https://unpkg.com/vue@3/dist/vue.global.js" defer></script>
-    <script type="module" src="./assets/js/app.js" defer></script>
+    <script type="module" src="./assets/js/app.js"></script>
 </head>
 
 <body>
     <div id="app">
         <the-header></the-header>
+
         <main>
-            <section class="hero">
-                <h1>
-                    <span>Form.</span>
-                    <span>Drej.</span>
-                    <span>Brænd.</span>
-                </h1>
+            <section class="hero hero-workshops">
+                <div class="hero-content">
+                    <h1>Find din næste <span>workshop</span></h1>
+                </div>
             </section>
+
+            <div class="page-content">
+                <div class="workshop-grid">
+                    <workshop-card v-for="workshop in workshops" :key="workshop.id"
+                        :workshop="workshop"></workshop-card>
+                </div>
+            </div>
         </main>
+
+        <the-footer></the-footer>
     </div>
 </body>
 

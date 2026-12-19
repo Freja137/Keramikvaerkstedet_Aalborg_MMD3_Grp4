@@ -84,7 +84,7 @@ export default {
                 <!-- Illustration -->
                 <img class="menu-illustration"
                      src="./assets/img/Artboard_76.svg"
-                     alt="">
+                     alt="illustration er en keramikvase">
             </nav>
         </header>
     `
