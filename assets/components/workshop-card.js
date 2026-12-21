@@ -16,18 +16,24 @@ export default {
                         :alt="workshop.billedeAlt || ''"
                         loading="lazy"
                     >
-
+                    
+                    <span
+                        v-if="workshop.adgang || workshop.niveau"
+                        class="workshop-card__badge"
+                    >
+                        {{ workshop.adgang || workshop.niveau }}
+                    </span>
                     <span v-if="workshop.pladsstatus" class="workshop-card__status">
                         {{ workshop.pladsstatus }}
                     </span>
                 </div>
 
                 <div class="workshop-card__content">
-                    <span
-                        v-if="workshop.adgang || workshop.niveau"
-                        class="workshop-card__badge"
-                    >
-                        {{ workshop.adgang || workshop.niveau }}
+
+                    <span 
+                    v-if="workshop.deltagelse" 
+                    class="workshop-card_deltagelse">
+                        <i class="fa-solid fa-user" aria-hidden="true"></i>{{ workshop.deltagelse }}
                     </span>
 
                     <h3 class="workshop-card__title">{{ workshop.titel }}</h3>

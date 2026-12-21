@@ -24,18 +24,64 @@
 			</section>
 			<div class="page-content">
 				<!-- Sidens indhold skrives her -->
-
-				<!-- Generel accordion -->
-				<div class="accordion">
-					<details class="accordion-item" :open="accordionOpen">
-						<summary @click.prevent="accordionOpen = !accordionOpen">
-							Accordion
-						</summary>
-
-						<div class="accordion-content">
-							<p>Indhold...</p>
+				 <section class="introduktion-container">
+					 <div class="introduktion-indhold">
+						<img src="./assets/img/forside - hero.webp" alt="Fællesskabs billede">
+						<div class="introduktion-tekst">
+							<h2>Velkommen til Keramikværkstedet Aalborg</h2>
+							<p>Hos Keramikværkstedet Aalborg er keramik omdrejningspunktet for fællesskab, fordybelse og skaberglæde. Vi har skabt et sted, hvor du kan koble af fra hverdagens krav, udfolde din kreativitet og blive en del af et inspirerende fællesskab - uanset dit erfaringsniveau.
+								<button
+									type="button"
+									@click="visMere = !visMere"
+									:aria-expanded="visMere"
+									>
+									{{visMere ? '[-]' : '[...]'}}
+								</button>
+							</p>
+							<div v-if="visMere">
+								<p>Vi vægter glæden ved processen højere end det perfekte resultat. Uanset om du kommer alene eller sammen med andre, er der plads til dig i vores kreative fællesskab. Med vores medlemsbaserede koncept kan du gøre keramik til en fast del af din hverdag.</p>
+							</div>
 						</div>
-					</details>
+					 </div>
+					 <div class="citat-container">
+						 <p>“At træde ind ad døren til Keramikværkstedet skal helst føles lidt som at komme hjem.”</p>
+						</div>
+						<div class="status-container">
+							<template v-for="post in vaerksteder" :key="post.id">
+								<p
+								v-if="post.acf?.abningstider"
+								class="status"
+								:class="hentDagensStatus(post)"
+								>
+								{{ hentDagensStatus(post) === 'aaben'
+               					 ? 'Åben ' +
+                  				hentDagensAabningstider(post)?.aabner?.slice(0, 5) + '-' +
+                 				hentDagensAabningstider(post)?.lukker?.slice(0, 5)
+								
+								: hentDagensStatus(post) === 'lukket'
+								? 'Lukket'
+               					: hentDagensStatus(post) === 'efter_aftale'
+								? 'Efter aftale'
+								:hentDagensStatus(post) === 'kun_medlemmer'
+                				? 'Kun for medlemmer'
+               					: 'Status ukendt'
+           						}}
+								
+            					i {{ post.acf.navn }}
+							</p>
+						</template>
+						</div>
+				 </section>
+				 	<!-- Workshopscards -->
+					<h2>Nyeste tilføjet workshops</h2>
+					<div class="workshop-grid">
+						<workshop-card 
+						v-for="workshop in dynamiskeWorkshops"
+						:key="workshop.id"
+						:workshop="workshop"
+						></workshop-card>
+					</div>
+
 				</div>
 		</main>
 		<the-footer></the-footer>

@@ -32,6 +32,7 @@ body {
     background-color: var(--sand);
     background-image: url("../img/background.webp");
     background-repeat: repeat;
+    line-height: 150%;
 }
 
 h1,
@@ -467,7 +468,7 @@ body.menu-open {
 
 .workshop-card__status,
 .workshop-card__badge {
-    padding: 6px 12px;
+    padding: 3px 12px;
     border-radius: 4px;
     background: var(--orange);
     color: #fff;
@@ -481,8 +482,12 @@ body.menu-open {
     right: 10px;
 }
 
+
 .workshop-card__badge {
     align-self: flex-start;
+    position: absolute;
+    top: 10px;
+    left: 10px;
 }
 
 .workshop-card__content {
@@ -491,6 +496,21 @@ body.menu-open {
     flex-direction: column;
     gap: 8px;
     padding: 16px;
+}
+
+.workshop-card_deltagelse {
+    align-self: flex-start;
+    background-color: var(--blue);
+    color: #fff;
+    padding: 3px 10px;
+    border-radius: 4px;
+    font-weight: 500;
+    font-size: var(--font-size-small);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
 }
 
 .workshop-card__title,
@@ -614,7 +634,87 @@ body.menu-open {
 }
 
 /* Martin start her */
+/* introduktion */
+.introduktion-indhold img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+}
 
+.introduktion-tekst button {
+    border: none;
+    background: none;
+    padding: 0;
+    font-weight: 600;
+    color: black;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.citat-container p {
+    font-weight: 600;
+    color: var(--orange);
+    font-style: italic;
+    font-size: 17px;
+    margin-top: 5rem;
+}
+
+.status-container {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    margin-bottom: 10rem;
+}
+
+.status-container p {
+    font-weight: 600;
+}
+
+.status {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.status::before {
+    content: "";
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.status.aaben {
+    color: var(--green);
+}
+
+.status.aaben::before {
+    background-color: var(--green);
+}
+
+.status.lukket {
+    color: var(--orange);
+}
+
+.status.lukket::before {
+    background-color: var(--orange);
+}
+
+.status.efter_aftale {
+    color: var(--blue);
+}
+
+.status.efter_aftale::before {
+    background-color: var(--blue);
+}
+
+.status.kun_medlemmer {
+    color: var(--blue);
+}
+
+.status.kun_medlemmer::before {
+    background-color: var(--blue);
+}
 /* Martin slut her */
 
 /* Frederik start her */
