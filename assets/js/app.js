@@ -156,6 +156,22 @@ createApp({
             if (!response.ok) {
                 throw new Error("kunne ikke hente data");
             }
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("visible");
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.15
+            });
+
+            document.querySelectorAll(".fade-in").forEach(section => {
+                observer.observe(section);
+            });
+
             const data = await response.json();
 
             this.indlaeg = await Promise.all(

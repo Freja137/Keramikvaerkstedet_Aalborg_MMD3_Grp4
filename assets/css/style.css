@@ -432,6 +432,9 @@ body.menu-open {
     background: #fff;
     border-radius: 6px;
     box-shadow: 0 2px 4px rgb(0 0 0 / 18%);
+    width: 100%;
+    min-width: 0;
+    transition: transform 0.3s ease;
 }
 
 .workshop-card__link {
@@ -570,6 +573,10 @@ body.menu-open {
     transform: translateX(4px);
 }
 
+.workshop-card:hover {
+    transform: translateY(-6px);
+}
+
 /* ----- Accordions ----- */
 .accordion {
     display: flex;
@@ -636,10 +643,23 @@ body.menu-open {
 
 /* Martin start her */
 /* introduktion */
-.introduktion-indhold img {
+.introduktion-indhold {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+}
+
+.introduktion-venstre {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.introduktion-billede img {
+    display: block;
     width: 100%;
-    height: 250px;
-    object-fit: cover;
+    height: auto;
+    border-radius: 6px;
 }
 
 .introduktion-tekst button {
@@ -651,13 +671,17 @@ body.menu-open {
     cursor: pointer;
     font-size: 15px;
 }
+
+.readmore-intro-btn {
+    display: inline-block;
+}
+
 /* Citat */
 .citat-container p {
     font-weight: 600;
     color: var(--orange);
     font-style: italic;
     font-size: 17px;
-    margin-top: 5rem;
 }
 /* Åbeningstatus */
 .status-container {
@@ -722,29 +746,41 @@ body.menu-open {
     margin-bottom: 5rem;
 }
 .entry-card img {
-    display: block;
     width: 100%;
-    height: auto;
+    display: block;
     object-fit: cover;
     aspect-ratio: 1 / 1;
     border-radius: 4px;
 }
 
 .entry-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    width: 100%;
+}
+
+.entry-card {
     display: flex;
     flex-direction: column;
-    gap: 3rem;
+    min-width: 0;
+    height: 100%;
+    width: 100%;
 }
 
-/* Media queries forsiden */
-@media (min-width: 1240px) {
-
+/* Animation */
+.fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: 
+        opacity 0.6s ease-out,
+        transform 0.6s ease-out;
 }
 
-@media (min-width: 1400px) {
-
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
 }
-
 
 /* Martin slut her */
 
@@ -764,6 +800,25 @@ body.menu-open {
     }
 
     /* Martin start her */
+    .introduktion-indhold {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 3rem;
+    }
+
+    .introduktion-venstre {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .introduktion-billede {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .entry-card img {
+        width: 100%;
+        height: auto;
+    }
 
     /* Martin slut her */
 
@@ -784,7 +839,6 @@ body.menu-open {
     /* Knapper */
     .btn-primary {
         padding: 12px 24px;
-        font-size: var(--font-size-body);
     }
 
     /* Header og navigation */
@@ -874,10 +928,57 @@ body.menu-open {
     /* Workshopkort */
     .workshop-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 50px;
     }
 
     /* Martin start her */
+    /* Introduktion */
+     .introduktion-indhold {
+        grid-template-columns: repeat(2, 1fr);
+    }
 
+    .introduktion-billede {
+        height: auto;
+        object-fit: cover;
+    }
+
+    .introduktion-tekst p {
+        font-size: 17px;
+    }
+
+    .Nyestetilføjeworkshop-container h2 {
+        margin-bottom: 3rem;
+    }
+    /* Entry cards */
+    .entry-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 24px;
+    }
+
+    .entry-card {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .entry-card:nth-child(even) {
+        transform: translateY(40px);
+    }
+
+    .udforsk-muligheder-container h2 {
+        margin-bottom: 3rem;
+    }
+
+    .ekstra-tekst {
+        display: block !important;
+    }
+
+    .readmore-intro-btn {
+        display: none;
+    }
+
+    button {
+        display: none;
+    }
     /* Martin slut her */
 
     /* Frederik start her */
