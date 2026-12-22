@@ -110,6 +110,10 @@ h6 {
     outline-offset: 4px;
 }
 
+.btn-primary--full {
+    width: 100%;
+}
+
 /* ----- Header og navigation ----- */
 .header {
     display: flex;
