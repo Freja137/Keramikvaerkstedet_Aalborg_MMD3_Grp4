@@ -82,6 +82,18 @@
 						></workshop-card>
 					</div>
 
+					<!-- Udforsk dine muligheder -->
+					 <section class="udforsk-muligheder-container">
+						<h2>Udforsk dine muligheder</h2>
+
+						<div class="entry-grid">
+							<entry-card
+								v-for="entry in entryPoints"
+								:key="entry.id"
+								:entry="entry"
+							></entry-card>
+						</div>
+					 </section>
 				</div>
 		</main>
 		<the-footer></the-footer>

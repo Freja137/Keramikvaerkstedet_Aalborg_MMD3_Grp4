@@ -100,6 +100,7 @@ h6 {
     text-decoration: none;
     cursor: pointer;
     transition: background-color 0.3s ease;
+    width: 100%;
 }
 
 .btn-primary:hover {
@@ -650,7 +651,7 @@ body.menu-open {
     cursor: pointer;
     font-size: 15px;
 }
-
+/* Citat */
 .citat-container p {
     font-weight: 600;
     color: var(--orange);
@@ -658,7 +659,7 @@ body.menu-open {
     font-size: 17px;
     margin-top: 5rem;
 }
-
+/* Åbeningstatus */
 .status-container {
     display: flex;
     justify-content: center;
@@ -715,6 +716,36 @@ body.menu-open {
 .status.kun_medlemmer::before {
     background-color: var(--blue);
 }
+
+/* udforsk dine muligheder */
+.udforsk-muligheder-container {
+    margin-bottom: 5rem;
+}
+.entry-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    aspect-ratio: 1 / 1;
+    border-radius: 4px;
+}
+
+.entry-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+}
+
+/* Media queries forsiden */
+@media (min-width: 1240px) {
+
+}
+
+@media (min-width: 1400px) {
+
+}
+
+
 /* Martin slut her */
 
 /* Frederik start her */
