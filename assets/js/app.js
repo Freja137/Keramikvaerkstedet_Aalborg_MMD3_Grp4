@@ -20,6 +20,7 @@ createApp({
             indlaeg: [],
             workshops: [],
             entryPoints: [
+                // Focused entry points indhold
                 {
                     id: 1,
                     titel: "Oplev vores værksteder",
@@ -156,7 +157,7 @@ createApp({
             if (!response.ok) {
                 throw new Error("kunne ikke hente data");
             }
-
+            // Fade in på sektioner
             const observer = new IntersectionObserver((entries) => {
                 entries.forEach(entry => {
                     if (entry.isIntersecting) {
@@ -173,7 +174,7 @@ createApp({
             });
 
             const data = await response.json();
-
+            // nedhentning af billeder 
             this.indlaeg = await Promise.all(
                 data.map(async post => {
                     if (post.acf?.billede) {
