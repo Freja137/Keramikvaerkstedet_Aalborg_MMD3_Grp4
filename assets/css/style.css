@@ -782,6 +782,47 @@ body.menu-open {
     transform: translateY(0);
 }
 
+/* Illustrationer */
+.page-content {
+    position: relative;
+    overflow-x: clip;
+}
+
+/* Venstre illustration */
+.page-content::before {
+    content: "";
+    position: absolute;
+    top: 5%;
+    left: -50px;
+    width: 300px;
+    height: 300px;
+
+    opacity: 70%;
+    background-image: url("../img/Artboard 40.svg");
+    background-repeat: no-repeat;
+    background-size: contain;
+
+    z-index: -1;
+    pointer-events: none;
+}
+/* Højre illustration */
+.page-content::after {
+    content: "";
+    position: absolute;
+    bottom: 25%;
+    right: -100px;
+    width: 350px;
+    height: 350px;
+
+    opacity: 70%;
+    background-image: url("../img/Artboard 32.svg");
+    background-repeat: no-repeat;
+    background-size: contain;
+
+    z-index: -1;
+    pointer-events: none;
+}
+
 /* Martin slut her */
 
 /* Frederik start her */
@@ -793,6 +834,14 @@ body.menu-open {
 /* Freja slut her */
 
 /* ----- Media queries ----- */
+/* Fjerner illustrationer på mobile */
+@media (max-width: 768px) {
+    .page-content::before,
+    .page-content::after {
+        display: none;
+    }
+}
+
 @media (min-width: 768px) {
     .workshop-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -819,7 +868,6 @@ body.menu-open {
         width: 100%;
         height: auto;
     }
-
     /* Martin slut her */
 
     /* Frederik start her */
