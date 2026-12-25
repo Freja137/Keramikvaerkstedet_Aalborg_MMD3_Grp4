@@ -51,7 +51,8 @@ h6 {
 
 .header,
 .page-content-forside, 
-.page-content-workshops ,
+.page-content-workshops,
+.page-content-workshop,
 .hero-content,
 .site-footer {
     padding-inline: max(var(--pagePadding),
@@ -922,6 +923,23 @@ body.menu-open {
     pointer-events: none;
 }
 
+/* Workshop */
+.tilbage-knap {
+    margin-top: 3rem;
+}
+
+.tilbage-knap a {
+    text-decoration: none;
+    color: black;
+    cursor: pointer;
+    display: block;
+}
+
+.tilbage-knap a:hover {
+    color: var(--orange);
+}
+
+
 /* Martin slut her */
 
 /* Frederik start her */
@@ -941,6 +959,10 @@ body.menu-open {
     }
     .page-content-workshops::before, 
     .page-content-workshops::after {
+        display: none;
+    }
+    .page-content-workshop::before, 
+    .page-content-workshop::after {
         display: none;
     }
 }
