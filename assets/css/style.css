@@ -927,6 +927,7 @@ body.menu-open {
 .tilbage-knap {
     margin-top: 3rem;
     margin-bottom: 5rem;
+    font-weight: 600;
 }
 
 .tilbage-knap a {
@@ -940,27 +941,35 @@ body.menu-open {
     color: var(--orange);
 }
 
-.intro-workshop img {
-    width: 100%;
-    height: auto;
-    object-fit: cover;
-    border-radius: 5px;
+.introworkshop-indhold {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
 }
-
-.lokation-workshop, .dato-workshop {
+/* Lokation og dato */
+.lokation-workshop, 
+.dato-workshop {
     display: flex;
     align-items: center;
     gap: 0.5rem;
 }
-
-.lokation-workshop, .dato-workshop i {
-    font-size: 20px;
+.lokation-dato-container {
+    display: flex;
+    justify-content: space-between;
 }
 
+.lokation-workshop i, 
+.dato-workshop i {
+    font-size: 20px;
+}
+/* infobox */
 .infobox-workshop-container {
     background-color: #fff;
     padding: 12px 18px;
     border-radius: 4px;
+    width: 100%;
+    min-width: 0;
+    margin-bottom: 3rem;
 }
 
 .infobox-details {
@@ -996,8 +1005,60 @@ body.menu-open {
     color: var(--yellow);
 }
 
+.workshop-billede {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+/* Line */
+.line-workshop {
+    border: 0.5px solid var(--blue);
+}
 
+.relateret-container h2 {
+    margin-top: 5rem;
+}
 
+/* Illustrationer */
+.page-content-workshop {
+    position: relative;
+    overflow-x: clip;
+}
+
+/* Venstre illustration */
+.page-content-workshop::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: -50px;
+    width: 300px;
+    height: 300px;
+
+    opacity: 70%;
+    background-image: url("../img/Artboard 7.svg");
+    background-repeat: no-repeat;
+    background-size: contain;
+
+    z-index: -1;
+    pointer-events: none;
+}
+/* Højre illustration */
+.page-content-workshop::after {
+    content: "";
+    position: absolute;
+    bottom: -5%;
+    right: -100px;
+    width: 350px;
+    height: 350px;
+
+    opacity: 70%;
+    background-image: url("../img/Artboard 14.svg");
+    background-repeat: no-repeat;
+    background-size: contain;
+
+    z-index: -1;
+    pointer-events: none;
+}
 /* Martin slut her */
 
 /* Frederik start her */
@@ -1022,6 +1083,10 @@ body.menu-open {
     .page-content-workshop::before, 
     .page-content-workshop::after {
         display: none;
+    }
+
+    .line-workshop {
+        margin-bottom: 3rem;
     }
 }
 
@@ -1198,7 +1263,7 @@ body.menu-open {
     .udforsk-muligheder-container h2 {
         margin-bottom: 3rem;
     }
-
+    /* vis mere tekst */
     .ekstra-tekst {
         display: block !important;
     }
@@ -1224,6 +1289,72 @@ body.menu-open {
         padding: 12px 28px;
         font-size: 16px;
     }
+
+    /* Workshop */
+    .workshop-container {
+        display: grid;
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+        column-gap: 4rem;
+        row-gap: 1.5rem;
+        align-items: start;
+    }
+
+    .workshop-right,
+    .workshop-left {
+        display: contents;
+    }
+
+    .introworkshop-indhold {
+        grid-column: 1;
+        grid-row: 1; 
+    }
+
+    .workshop-billede {
+        grid-column: 2;
+        grid-row: 1 / 4;
+        width: 100%;
+        height: 650px;
+        object-fit: cover;
+    }
+    
+    .line-workshop {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    .workshop-datails-container {
+        grid-column: 1;
+        grid-row: 3;
+    }
+
+    .infobox-workshop-container {
+        grid-column: 2;
+        grid-row: 4;
+    }
+
+    .workshop-tilmelding {
+        grid-column: 1;
+        grid-row: 4;
+        justify-self: start;
+
+        width: fit-content;
+        padding: 18px 80px;
+        font-size: 16px;
+    }
+
+    .workshop-details p {
+        font-size: 18px;
+    }
+
+    .lokation-dato-container {
+        font-size: 18px;
+    }
+    .lokation-dato-container i {
+        font-size: 20px;
+    }
+
+
+
     /* Martin slut her */
 
     /* Frederik start her */
