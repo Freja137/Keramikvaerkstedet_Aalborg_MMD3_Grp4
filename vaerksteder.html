@@ -18,20 +18,108 @@
     <div id="app">
         <the-header></the-header>
         <main>
-            <section class="hero hero-vaerksteder">
-                <div class="hero-content">
-                    <h1>Sådan fungerer vores <span>værksteder</span></h1>
+            <section class="hero-comparison">
+                <div class="img-comp-container">
+                    <div class="img-comp-img">
+                        <img src="./assets/img/facade-butik.webp" alt="Keramikværkstedet i Nørregade">
+                    </div>
+                    <div class="img-comp-img img-comp-overlay">
+                        <img src="./assets/img/facade.webp" alt="Keramikværkstedet på Hjulmagervej">
+                    </div>
+                    <input class="img-comp-slider" type="range" min="0" max="100" value="50"
+                        aria-label="Sammenlign de to værksteder">
                 </div>
             </section>
             <div class="page-content">
                 <!-- Sidens indhold skrives her -->
-                <a class="btn-primary btn-primary--full" href="#">
-                    KNAP
-                </a>
+                <div class="values-intro">
+                    <h1 class="page-title">
+                        Sådan fungerer vores <span>værksteder</span>
+                    </h1>
 
-                <a class="btn-primary" href="#">
-                    KNAP
-                </a>
+                    <p>Uanset hvilket værksted du vælger, gælder de
+                        samme værdier og fællesskab.</p>
+                </div>
+                <section class="workshop-values">
+                    <article class="value-article">
+                        <h2>Frihed under ansvar</h2>
+                        <p>Værkstederne fungerer efter princippet om frihed under ansvar.
+                            Her hjælper og sparrer vi med hinanden, mens vi alle tager
+                            ansvar for vores fælles rum og rydder op efter os selv.
+                            Det skaber en atmosfære af respekt og fællesskab, hvor alle
+                            bidrager til at gøre stedet hyggeligt og inspirerende at være i.
+                        </p>
+                        <div class="value-gallery">
+                            <img src="./assets/img/forskellighed.webp" alt="Værkstedet på Hjulmagervej set udefra">
+                            <img src="./assets/img/faciliteter.webp" alt="Faciliteterne i værkstedet">
+                            <img src="./assets/img/frihed.webp" alt="Nyformet lerkrus">
+                        </div>
+                    </article>
+                </section>
+                <section class="value-columns">
+                    <article class="value-article">
+                        <h2>Plads til forskellighed</h2>
+                        <p>Hos os er der plads til forskellighed. Hvis du har brug
+                            for en afskærmet plads for at finde ro, kan vi
+                            imødekomme det. Værkstederne er indrettet, så du både
+                            kan finde sociale kroge og stille hjørner, alt efter
+                            hvad der passer dig bedst. Giv besked, hvis du har
+                            brug for en afskærmet plads.
+                        </p>
+                    </article>
+
+                    <article class="value-article">
+                        <h2>Fælles faciliteter</h2>
+                        <p>Vi ønsker at skabe et miljø, hvor du kan føle dig
+                            hjemme og godt tilpas. Du har mulighed for at tage
+                            en kop kaffe fra kanden, lave en kop te og sætte
+                            din medbragte madpakke i køleskabet.
+                        </p>
+                    </article>
+                </section>
+                <section class="value-development">
+                    <article class="value-article value-split">
+                        <img src="./assets/img/udvikling.webp" alt="Kvinde arbejder med ler">
+                        <div>
+                            <h2>Værksteder i udvikling</h2>
+                            <p>Keramikværkstedet er et levende projekt, der
+                                udvikler sig i samarbejde med medlemmerne.
+                                Sammen beslutter vi, hvilket udstyr og hvilke
+                                glasurer der skal tilføjes, så vores muligheder
+                                hele tiden udvides og forbedres. Det betyder,
+                                at du som medlem har indflydelse på
+                                værkstedernes fremtid og kan være med til
+                                at forme det kreative miljø.
+                            </p>
+                        </div>
+                    </article>
+                </section>
+                <!-- Tab bar til Værkstederne -->
+                <section class="location-section">
+
+                    <div class="location-tabs">
+                        <button v-for="location in locations" :key="location.id" class="btn-primary"
+                            :class="{ active: selectedLocation?.id === location.id }"
+                            :aria-pressed="selectedLocation?.id === location.id" @click="selectedLocation = location">
+                            {{ location.acf.navn }}
+                        </button>
+                    </div>
+                    <div v-if="selectedLocation" class="location-content">
+                        <div class="location-heading">
+                            <h2>{{ selectedLocation.acf.navn }}</h2>
+                            <p><i class="fa-solid fa-location-dot"></i>{{ selectedLocation.acf.adresse }}</p>
+                        </div>
+                        <img v-if="selectedLocation.billedeUrl" class="location-image"
+                            :src="selectedLocation.billedeUrl"
+                            :alt="selectedLocation.billedeAlt || selectedLocation.acf.navn">
+
+                        <p class="location-description">
+                            {{ selectedLocation.acf.beskrivelse }}
+                        </p>
+
+                    </div>
+
+                </section>
             </div>
         </main>
         <the-footer></the-footer>
