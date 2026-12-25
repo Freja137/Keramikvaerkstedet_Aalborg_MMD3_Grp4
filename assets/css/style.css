@@ -50,7 +50,8 @@ h6 {
 }
 
 .header,
-.page-content,
+.page-content-forside, 
+.page-content-workshops ,
 .hero-content,
 .site-footer {
     padding-inline: max(var(--pagePadding),
@@ -783,13 +784,13 @@ body.menu-open {
 }
 
 /* Illustrationer */
-.page-content {
+.page-content-forside {
     position: relative;
     overflow-x: clip;
 }
 
 /* Venstre illustration */
-.page-content::before {
+.page-content-forside::before {
     content: "";
     position: absolute;
     top: 5%;
@@ -806,7 +807,7 @@ body.menu-open {
     pointer-events: none;
 }
 /* Højre illustration */
-.page-content::after {
+.page-content-forside::after {
     content: "";
     position: absolute;
     bottom: 25%;
@@ -816,6 +817,104 @@ body.menu-open {
 
     opacity: 70%;
     background-image: url("../img/Artboard 32.svg");
+    background-repeat: no-repeat;
+    background-size: contain;
+
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* Workshops */
+
+/* Filtrering */
+.intro-workshops {
+    margin-bottom: 2rem;
+}
+.intro-workshops span {
+    color: var(--green);
+    font-size: var(--font-size-body);
+    font-weight: 700;
+}
+.filtrering-workshop {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.filtrering-workshop button {
+    min-height: 44px;
+    padding: 10px 20px;
+    border: 1px solid var(--blue);
+    border-radius: 10px;
+    background-color: #fff;
+    color: var(--blue);
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.filtrering-workshop button:hover {
+    background-color: var(--blue);
+    color: #fff;
+}
+
+.filtrering-workshop button.active {
+    background-color: var(--blue);
+    color: #fff;
+}
+
+.filtrering-workshop button:focus-visible {
+    outline: 3px solid var(--orange);
+    outline-offset: 3px;
+}
+
+.line {
+    border: 0.5px solid var(--blue);
+    margin-bottom: 2rem;
+}
+
+.antal-workshops {
+    font-weight: 600;
+    margin-bottom: 3rem;
+}
+.antal-workshops span {
+    color: var(--orange);
+}
+
+/* Illustrationer */
+.page-content-workshops {
+    position: relative;
+    overflow-x: clip;
+}
+
+/* Venstre illustration */
+.page-content-workshops::before {
+    content: "";
+    position: absolute;
+    top: 35%;
+    left: -50px;
+    width: 300px;
+    height: 300px;
+
+    opacity: 70%;
+    background-image: url("../img/Artboard 7.svg");
+    background-repeat: no-repeat;
+    background-size: contain;
+
+    z-index: -1;
+    pointer-events: none;
+}
+/* Højre illustration */
+.page-content-workshops::after {
+    content: "";
+    position: absolute;
+    bottom: -5%;
+    right: -100px;
+    width: 350px;
+    height: 350px;
+
+    opacity: 70%;
+    background-image: url("../img/Artboard 14.svg");
     background-repeat: no-repeat;
     background-size: contain;
 
@@ -836,8 +935,12 @@ body.menu-open {
 /* ----- Media queries ----- */
 /* Fjerner illustrationer på mobile */
 @media (max-width: 768px) {
-    .page-content::before,
-    .page-content::after {
+    .page-content-forside::before,
+    .page-content-forside::after {
+        display: none;
+    }
+    .page-content-workshops::before, 
+    .page-content-workshops::after {
         display: none;
     }
 }
@@ -1024,8 +1127,22 @@ body.menu-open {
         display: none;
     }
 
-    button {
+    .introduktion-tekst button {
         display: none;
+    }
+
+    /* Workshops */
+    .intro-workshops h2 {
+        font-size: 35px;
+    }
+    .intro-workshops p {
+        font-size: 20px;
+    }
+
+    .filtrering-workshop button {
+        min-height: 48px;
+        padding: 12px 28px;
+        font-size: 16px;
     }
     /* Martin slut her */
 

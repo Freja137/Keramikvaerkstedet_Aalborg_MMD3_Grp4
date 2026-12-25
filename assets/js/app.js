@@ -19,6 +19,7 @@ createApp({
             visMere: false,
             indlaeg: [],
             workshops: [],
+            valgtNiveau: "alle",
             entryPoints: [
                 // Focused entry points indhold
                 {
@@ -128,8 +129,10 @@ createApp({
         // Workshopscard
         dynamiskeWorkshops() {
             return this.indlaeg 
-            .filter(post => post.acf?.titel)
-            .slice(0, 3)
+            .filter(post => 
+                // Vælger specifikt kategorien workshopscards, med includes og id
+                post.categories?.includes(6) &&
+                post.acf?.titel)
             .map(post => ({
                 id: post.id,
                 url: `./workshop.html?slug=${post.slug}`,
@@ -139,12 +142,28 @@ createApp({
                 niveau: post.acf.niveau,
                 deltagelse: post.acf.deltagelse,
                 titel: post.acf.titel,
-                teaser: post.acf.teaser_tekst,
+                teaser: post.acf.teaser,
                 dato: post.acf.dato,
                 adresse: post.acf.lokation,
                 varighed: post.acf.varighed,
                 pris: post.acf.pris,
             }));
+        },
+
+        // Nedhenter kun 3 workshops
+        forsideWorkshops() {
+            return this.dynamiskeWorkshops.slice(0, 3);
+        },
+
+        // filtrering af workshops
+        filtreredeWorkshops() {
+            return this.dynamiskeWorkshops.filter(workshop => {
+                if (this.valgtNiveau === "alle") {
+                    return true;
+                }
+
+                return workshop.niveau === this.valgtNiveau
+            });
         }
     },
 

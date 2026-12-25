@@ -22,7 +22,7 @@
 					<h1>Form. Drej. Brænd</h1>
 				</div>
 			</section>
-			<div class="page-content">
+			<div class="page-content-forside">
 				<!-- Sidens indhold skrives her -->
 				 <section class="introduktion-container">
 					<div class="introduktion-indhold">
@@ -106,11 +106,15 @@
 						 <h2>Nyeste tilføjet workshops</h2>
 						 <div class="workshop-grid">
 							 <workshop-card 
-							 v-for="workshop in dynamiskeWorkshops"
+							 v-for="workshop in forsideWorkshops"
 							 :key="workshop.id"
 							 :workshop="workshop"
 							 ></workshop-card>
 						 </div>
+
+						 <p v-if="filtreredeWorkshops.length === 0">
+							Ingen workshops matcher dit valg
+						 </p>
 					 </section>
 
 					<!-- Udforsk dine muligheder -->

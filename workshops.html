@@ -26,11 +26,72 @@
                 </div>
             </section>
 
-            <div class="page-content">
-                <div class="workshop-grid">
-                    <workshop-card v-for="workshop in workshops" :key="workshop.id"
-                        :workshop="workshop"></workshop-card>
+            <div class="page-content-workshops">
+                <div class="intro-workshops">
+                    <h2>Udforsk din næste workshop</h2>
+                    <span><p>Alle kan deltage uden erfaring, og der tilbydes vejledning på alle workshops</p></span>
                 </div>
+
+                <section class="filtrering-workshop">
+                    <button
+                        type="button"
+                        @click="valgtNiveau = 'alle'"
+                        :class="{ active: valgtNiveau === 'alle' }"
+                        :aria-pressed="valgtNiveau === 'alle'" 
+                    >
+                        Alle
+                    </button>
+
+                    <button
+                        type="button"
+                        @click="valgtNiveau = 'Begynder'"
+                        :class="{ active: valgtNiveau === 'Begynder' }"
+                        :aria-pressed="valgtNiveau === 'Begynder'" 
+                    >
+                        Begynder 
+                    </button>
+
+                    <button
+                        type="button"
+                        @click="valgtNiveau = 'Øvet'"
+                        :class="{ active: valgtNiveau === 'Øvet' }"
+                        :aria-pressed="valgtNiveau === 'Øvet'" 
+                    >
+                        Øvet 
+                    </button>
+
+                    <button
+                        type="button"
+                        @click="valgtNiveau = 'Erfarne'"
+                        :class="{ active: valgtNiveau === 'Erfarne' }"
+                        :aria-pressed="valgtNiveau === 'Erfarne'" 
+                    >
+                        Erfarne
+                    </button>
+
+                    <!-- <button
+                        type="button"
+                        @click="valgtNiveau = 'Drejeundervisning'"
+                        class="{{ active: valgtNiveau === 'Drejeundervisning' }}"
+                        :aria-pressed="valgtNiveau === 'Drejeundervisning'" 
+                    >
+                        Drejeundervisning 
+                    </button> -->
+                </section>
+
+                <div class="line"></div>
+                <div class="antal-workshops">
+                    <!-- Henter dynamisk antal af workshops der bliver vist -->
+                    <p>{{ filtreredeWorkshops.length }} workshops | Afholdes alle i <span>Nørregade</span></p>
+                </div>
+
+                <div class="workshop-grid">
+					<workshop-card 
+					v-for="workshop in filtreredeWorkshops"
+					:key="workshop.id"
+					:workshop="workshop"
+					></workshop-card>
+				</div>
             </div>
         </main>
 
