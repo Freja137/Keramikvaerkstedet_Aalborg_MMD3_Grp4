@@ -27,26 +27,27 @@
                      </a>
                 </div> 
                 <!-- Sidens indhold skrives her -->
-                <section class="workshop-container">
+                <section v-if="workshop" class="workshop-container">
                     <div class="workshop-right">
                         <img 
+                        v-if="workshop.billedeUrl"
                         class="workshop-billede"
-                        src="./assets/img/6ada426b00b1ec889bd1cca1.webp" 
-                        alt="#"
+                        :src="workshop.billedeUrl" 
+                        :alt="workshop.billedeAlt || workshop.acf.titel"
                         loading="lazy"
                         >
                         <!-- Introduktion -->
                         <div class="introworkshop-indhold">
-                            <h1>Drej og form dit eget flag</h1>
+                            <h1> {{ workshop.acf.titel }} </h1>
                             
                             <div class="lokation-dato-container">
                                 <div class="lokation-workshop">
                                     <i class="fa-solid fa-location-dot"></i>
-                                    <p>Nørregade 18 st. th 9000</p>
+                                    <p> {{ workshop.acf.lokation }} </p>
                                 </div>
                                 <div class="dato-workshop">
                                     <i class="fa-regular fa-calendar"></i>
-                                    <p>27. jan 2027</p>
+                                    <p> {{ formaterDato(workshop.acf.dato) }} </p>
                                 </div>
                             </div>
                         </div>
@@ -61,19 +62,27 @@
                             <ul class="infobox-details">
                                 <li>
                                     <span>Pris</span>
-                                    <span><i class="fa-solid fa-coins" aria-hidden="true"></i>275 kr.</span>
+                                    <span><i class="fa-solid fa-coins" aria-hidden="true"></i>
+                                        {{ workshop.acf.pris }} kr.
+                                    </span>
                                 </li>
                                 <li>
                                     <span>Ledige pladser</span>
-                                    <span><i class="fa-solid fa-user-group" aria-hidden="true"></i>Ledige pladser</span>
+                                    <span><i class="fa-solid fa-user-group" aria-hidden="true"></i>
+                                        {{ workshop.acf.pladser }}
+                                    </span>
                                 </li>
                                 <li>
-                                    <span>Sværhedsgrad</span>
-                                    <span><i class="fa-regular fa-calendar" aria-hidden="true"></i>Øvet</span>
+                                    <span>Niveau</span>
+                                    <span><i class="fa-regular fa-calendar" aria-hidden="true"></i>
+                                        {{ workshop.acf.niveau }}
+                                    </span>
                                 </li>
                                 <li>
                                     <span>Adgang</span>
-                                    <span><i class="fa-solid fa-users" aria-hidden="true"></i>For gravide</span>
+                                    <span><i class="fa-solid fa-users" aria-hidden="true"></i>
+                                        {{ workshop.acf.adgang }}
+                                    </span>
                                 </li>
                             </ul>
                         </div>
@@ -82,22 +91,14 @@
                         <!-- Beskrivelse -->
                         <div class="workshop-datails-container">
                             <div class="workshop-details">
-                                <h2>Hvad kan du forvente?</h2>
-                                <p>Du får 1,5 time til at forme dit flag, selvfølgelig med hjælp og vejledning fra vores skønne personale.
-                                    <br>
-                                    <br>
-                                    På den måde får du dit national foreviget stående i dit hjem, som du kan kigge tilbage på med stolthed. 
-                                    <br>
-                                    <br>
-                                    Når din 1,5 timer er gået, lader vi dit keramik tørre og gør det klar til næste skridt. Ca. 3 uger senere kommer du tilbage og får 1,5 time til at glasere dit flag. Mere info om glasering, får du på workshoppen.</p>
+                                <h2> {{ workshop.acf.underoverskrift }} </h2>
+                                <p> {{ workshop.acf.beskrivelse }} </p>
                                     
-                                    <h2>Fællesskab og deltagelse</h2>
-                                    <p>Du er velkommen til at deltage alene. Workshoppen giver muligheden for at møde andre keramikinteresserede og være en del af et kreativt fællesskab.
-                                    <br>
-                                    <br> 
-                                    Du må gerne medbringe snacks og drikkevarer, som du kan nyde undervejs. Vi sørger for den gode stemning, så du kan læne dig tilbage og nyde nogle hyggelige og kreative timer.</p>
-                                        
-                                    <p>OBS: Ler er ikke inkluderet!</p>
+                                    <h2> {{ workshop.acf.underoverskrift_Kopier }} </h2>
+
+                                    <p> {{ workshop.acf.beskrivelse_til_underoverskrift }} </p>
+
+                                    <p> {{workshop.acf.observer }} </p>
                                     </div>
                                 </div>
         

@@ -688,7 +688,7 @@ body.menu-open {
 /* Åbeningstatus */
 .status-container {
     display: flex;
-    justify-content: center;
+    justify-content: space-between;
     gap: 3rem;
     margin-bottom: 10rem;
 }
@@ -1058,6 +1058,10 @@ body.menu-open {
 
     z-index: -1;
     pointer-events: none;
+}
+
+.workshop-beskrivelse p {
+    margin-bottom: 20px;
 }
 /* Martin slut her */
 
