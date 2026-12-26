@@ -2,6 +2,7 @@ import TheHeader from "../components/TheHeader.js";
 import TheFooter from "../components/TheFooter.js";
 import WorkshopCard from "../components/workshop-card.js";
 import entryCard from "../components/entry-card.js";
+import arrangementogevents from "../components/arrangementogevents.js";
 
 const { createApp } = Vue;
 
@@ -11,6 +12,7 @@ createApp({
         TheFooter,
         WorkshopCard,
         entryCard,
+        arrangementogevents,
     },
 
     data() {
@@ -61,6 +63,40 @@ createApp({
                     knaptekst: "Kommende arrangementer & events"
                 }
             ],
+            arrangementogevents: [
+                {
+                    id: 1,
+                    titel: "Et værksted, hvor I kan være kreativ sammen",
+                    underoverskrift: "Hyggelige oplevelser",
+                    beskrivelse: "Keramikværkstedet Aalborg er meget mere end et værksted for vores medlemmer. Her kan du samle venner, familie eller kollegaer til en hyggelig og kreativ oplevelse, hvor der er plads til både fordybelse, grin, gode samtaler og masser af ler mellem hænderne.",
+                    billede: "./assets/img/workshop-gruppe.webp",
+                    alt: "Et værksted, hvor I kan være kreativ sammen"
+                },
+                {
+                    id: 2,
+                    titel: "Undervisning, når i har brug for det",
+                    underoverskrift: "Guidet og trygt",
+                    beskrivelse: "Under arrangementet vil en eller flere af vores undervisere være til stede. De hjælper jer godt i gang, viser forskellige teknikker og guider den enkelte efter behov. Nogle elsker at få masser af inspiration og vejledning undervejs, mens andre helst vil fordybe sig og udforske leret på egen hånd. Hos os er der plads til begge dele — og man behøver hverken at have prøvet keramik før eller have en færdig idé med hjemmefra.",
+                    billede: "./assets/img/workshop-04.webp",
+                    alt: "Undervisning, når i har brug for det"
+                },
+                {
+                    id: 3,
+                    titel: "Det handler om at være sammen - ikke om perfektion",
+                    underoverskrift: "Processen",
+                    beskrivelse: "Det vigtigste er ikke, at alting bliver perfekt. Det handler om at være kreativ sammen, sænke tempoet og nyde processen. Måske går du hjem med en ny yndlingskop, et skævt fad med personlighed eller et særligt minde, der kan få lov at stå fremme i mange år.I kan blandt andet forme jeres egne kopper, skåle, vaser eller noget helt andet — kun fantasien sætter grænser.",
+                    billede: "./assets/img/workshop-05.webp",
+                    alt: "Det handler om at være sammen - ikke om perfektion"
+                },
+                {
+                    id: 4,
+                    titel: "Ingen arrangementer behøver at være ens",
+                    underoverskrift: "Skræddersyet",
+                    beskrivelse: "Fortæl os om jeres ønsker, anledningen og hvem I er — så hjælper vi med at sammensætte en fødselsdag, polterabend eller firmaarrangement, der føles helt rigtig for jer. Kontakt os, og lad os sammen skabe en hyggelig og mindeværdig oplevelse med ler mellem hænderne",
+                    billede: "./assets/img/workshop-06.webp",
+                    alt: "Ingen arrangementer behøver at være ens"
+                },
+            ],
             workshopIndlaeg: [],
             workshop: null,
         };
@@ -96,6 +132,7 @@ createApp({
             return post.acf?.abningstider?.[dag] ?? null;
         },
         // Formatering af dato
+        // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat
         formaterDato(dato) {
             if (!dato) return "";
 

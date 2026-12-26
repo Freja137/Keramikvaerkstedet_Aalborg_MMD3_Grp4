@@ -23,11 +23,29 @@
                     <h1>Arrangementer & events</h1>
                 </div>
             </section>
-            <div class="page-content">
-                <!-- Sidens indhold skrives her -->
+            <div class="page-content-arrangementerogEvents">
+            <!-- Sidens indhold skrives her -->
+            <section class="intro-arrangementogevents">
+                <h3>Arrangement</h3>
+                <p>Skal du holde fødselsdag, planlægge en hyggelig polterabend, samle kollegaerne til et anderledes firmaarrangement eller fejre en helt særlig anledning? Så hjælper vi dig med at skabe et arrangement, der passer præcis til jer.</p>
+            </section>
+
+            <section class="arrangementerogevents-container">
+                <div class="arrangementogevents-grid">
+                    <arrangementogevents
+                    v-for="arrangementevents in arrangementogevents"
+                    :key="arrangementevents.id"
+                    :arrangementevents="arrangementevents"
+                    ></arrangementogevents>
+                </div>
+
+                <a href="#" class="btn-primary kontaktOs">
+                    Kontakt os
+                </a>
+            </section>
             </div>
-        </main>
-        <the-footer></the-footer>
+            </main>
+            <the-footer></the-footer>
     </div>
 </body>
 
