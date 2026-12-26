@@ -45,3 +45,106 @@ export async function fetchLocations() {
 
     return locations;
 }
+// Ugedage i kronologisk rækkefølge
+export const ugedage = [
+    { value: "mandag", label: "Mandag" },
+    { value: "tirsdag", label: "Tirsdag" },
+    { value: "onsdag", label: "Onsdag" },
+    { value: "torsdag", label: "Torsdag" },
+    { value: "fredag", label: "Fredag" },
+    { value: "loerdag", label: "Lørdag" },
+    { value: "soendag", label: "Søndag" },
+];
+
+// Formatér værkstedets åbningstider
+export function formatOpeningHours(dag) {
+    if (!dag) return "Ikke angivet";
+
+    if (dag.status === "aaben" && dag.aabner && dag.lukker) {
+        return `${dag.aabner.slice(0, 5)} - ${dag.lukker.slice(0, 5)}`;
+    }
+
+    if (dag.status === "kun_medlemmer") {
+        return "Åben for medlemmer";
+    }
+
+    if (dag.status === "lukket") {
+        return "Lukket";
+    }
+
+    if (dag.status === "efter_aftale") {
+        return "Efter aftale";
+    }
+
+    return "Ikke angivet";
+}
+
+// Gruppér værkstedets åbningstider
+// Gruppér værkstedets åbningstider
+export function groupOpeningHours(aabningstider) {
+    const groups = [];
+    const members = [];
+
+    for (const dag of ugedage) {
+        const info = aabningstider?.[dag.value];
+
+        if (!info || !info.status) continue;
+
+        // Saml dage med adgang for medlemmer
+        if (info.status === "kun_medlemmer") {
+            members.push(dag.label);
+            continue;
+        }
+
+        const hours = formatOpeningHours(info);
+        const lastGroup = groups[groups.length - 1];
+
+        // Gruppér sammenhængende dage med samme åbningstider
+        if (
+            lastGroup &&
+            lastGroup.hours === hours &&
+            lastGroup.lastIndex === ugedage.indexOf(dag) - 1
+        ) {
+            lastGroup.days.push(dag.label);
+            lastGroup.lastIndex = ugedage.indexOf(dag);
+        } else {
+            groups.push({
+                days: [dag.label],
+                hours: hours,
+                lastIndex: ugedage.indexOf(dag)
+            });
+        }
+    }
+
+    // Formatér gruppernes ugedage
+    const rows = groups.map(group => ({
+        label: group.days.length > 1
+            ? `${group.days[0]} - ${group.days.at(-1).toLowerCase()}`
+            : group.days[0],
+        hours: group.hours
+    }));
+
+    // Tilføj dage med adgang for medlemmer
+    if (members.length > 0) {
+        // Placér søndag først
+        if (members.includes("Søndag")) {
+            members.splice(members.indexOf("Søndag"), 1);
+            members.unshift("Søndag");
+        }
+
+        const label = members.length > 1
+            ? members[0] +
+            (members.length > 2
+                ? ", " + members.slice(1, -1).join(", ").toLowerCase()
+                : "") +
+            " og " + members.at(-1).toLowerCase()
+            : members[0];
+
+        rows.push({
+            label: label,
+            hours: "Åben for medlemmer"
+        });
+    }
+
+    return rows;
+}
