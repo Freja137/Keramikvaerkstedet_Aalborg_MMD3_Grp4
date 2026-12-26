@@ -36,7 +36,6 @@
                     <h1 class="page-title">
                         Sådan fungerer vores <span>værksteder</span>
                     </h1>
-
                     <p>Uanset hvilket værksted du vælger, gælder de
                         samme værdier og fællesskab.</p>
                 </div>
@@ -67,7 +66,6 @@
                             brug for en afskærmet plads.
                         </p>
                     </article>
-
                     <article class="value-article">
                         <h2>Fælles faciliteter</h2>
                         <p>Vi ønsker at skabe et miljø, hvor du kan føle dig
@@ -94,7 +92,8 @@
                         </div>
                     </article>
                 </section>
-                <!-- Tab bar til Værkstederne -->
+
+                <!-- Tab bar til værkstederne -->
                 <section class="location-section">
 
                     <div class="location-tabs">
@@ -104,21 +103,77 @@
                             {{ location.acf.navn }}
                         </button>
                     </div>
+
                     <div v-if="selectedLocation" class="location-content">
+
+                        <!-- Navn og adresse -->
                         <div class="location-heading">
                             <h2>{{ selectedLocation.acf.navn }}</h2>
-                            <p><i class="fa-solid fa-location-dot"></i>{{ selectedLocation.acf.adresse }}</p>
+                            <p>
+                                <i class="fa-solid fa-location-dot"></i>
+                                {{ selectedLocation.acf.adresse }}
+                            </p>
                         </div>
+
+                        <!-- Billede -->
                         <img v-if="selectedLocation.billedeUrl" class="location-image"
                             :src="selectedLocation.billedeUrl"
                             :alt="selectedLocation.billedeAlt || selectedLocation.acf.navn">
 
+                        <!-- Beskrivelse -->
                         <p class="location-description">
                             {{ selectedLocation.acf.beskrivelse }}
                         </p>
 
-                    </div>
+                        <!-- Åbningstider på desktop -->
+                        <div class="location-opening-desktop">
+                            <h2>Åbningstider<i class="fa-regular fa-clock"></i></h2>
 
+                            <div class="opening-hours">
+                                <div class="opening-hours-row"
+                                    v-for="dag in groupOpeningHours(selectedLocation.acf.abningstider)"
+                                    :key="dag.label">
+                                    <span>{{ dag.label }}</span>
+                                    <span>{{ dag.hours }}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Accordions på mobil -->
+                        <div class="accordion">
+
+                            <!-- Åbningstider -->
+                            <details class="accordion-item">
+                                <summary>Åbningstider</summary>
+
+                                <div class="accordion-content">
+                                    <div class="opening-hours">
+                                        <div class="opening-hours-row"
+                                            v-for="dag in groupOpeningHours(selectedLocation.acf.abningstider)"
+                                            :key="dag.label">
+                                            <span>{{ dag.label }}</span>
+                                            <span>{{ dag.hours }}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </details>
+
+                            <!-- Værkstedets tilbud -->
+                            <details class="accordion-item">
+                                <summary>Værkstedets tilbud</summary>
+
+                                <div class="accordion-content">
+                                    <ul>
+                                        <li v-for="tilbud in selectedLocation.acf.tilbud_i_vaerksted" :key="tilbud">
+                                            <i class="fa-solid fa-check" aria-hidden="true"></i>
+                                            {{ tilbud }}
+                                        </li>
+                                    </ul>
+                                </div>
+                            </details>
+
+                        </div>
+                    </div>
                 </section>
             </div>
         </main>

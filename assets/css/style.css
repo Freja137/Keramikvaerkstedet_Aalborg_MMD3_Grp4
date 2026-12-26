@@ -661,7 +661,6 @@ body.menu-open {
     clip-path: inset(0 calc(100% - var(--position)) 0 0);
 }
 
-/* Lodret skillelinje */
 .img-comp-container::after {
     content: "";
     position: absolute;
@@ -673,7 +672,6 @@ body.menu-open {
     pointer-events: none;
 }
 
-/* Slider */
 .img-comp-slider {
     appearance: none;
     -webkit-appearance: none;
@@ -692,7 +690,6 @@ body.menu-open {
     touch-action: pan-y;
 }
 
-/* Gul cirkel */
 .img-comp-slider::-webkit-slider-thumb {
     appearance: none;
     -webkit-appearance: none;
@@ -721,14 +718,12 @@ body.menu-open {
 }
 
 /* Dekorative illustrationer */
-
 .values-intro,
 .value-columns {
     position: relative;
     isolation: isolate;
 }
 
-/* Kvinde ved drejeskive */
 .values-intro::after {
     content: "";
     position: absolute;
@@ -745,7 +740,6 @@ body.menu-open {
     pointer-events: none;
 }
 
-/* Vase */
 .value-columns::after {
     content: "";
     position: absolute;
@@ -824,6 +818,15 @@ body.menu-open {
     margin-block: var(--mediumPadding);
 }
 
+/* Skjul åbningstider til desktop på mobil */
+.location-opening-desktop {
+    display: none;
+}
+
+.location-opening-mobile {
+    display: block;
+}
+
 .location-tabs {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -882,6 +885,47 @@ body.menu-open {
     margin: 0;
 }
 
+.location-section .accordion-content ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.location-section .accordion-content li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.location-section .accordion-content .fa-check {
+    color: var(--green);
+}
+
+.opening-hours {
+    display: flex;
+    flex-direction: column;
+}
+
+.opening-hours-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding-block: 10px;
+    border-bottom: 1px solid #ccc;
+}
+
+.opening-hours-row:last-child {
+    border-bottom: none;
+}
+
+.opening-hours-row span:last-child {
+    text-align: right;
+}
+
 /* Freja slut her */
 
 /* ----- Media queries ----- */
@@ -900,6 +944,30 @@ body.menu-open {
     /* Frederik slut her */
 
     /* Freja start her */
+    /* Værksteder */
+
+    .img-comp-container {
+        height: 350px;
+    }
+
+    .value-gallery {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .value-columns {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--smallPadding);
+    }
+
+    .value-split {
+        grid-template-columns: repeat(2, 1fr);
+        align-items: start;
+    }
+
+    .values-intro p,
+    .workshop-values .value-article>p {
+        max-width: 60%;
+    }
 
     /* Freja slut her */
 }
@@ -907,6 +975,12 @@ body.menu-open {
 @media (min-width: 1240px) {
     :root {
         --pagePadding: 100px;
+    }
+
+    /* Typografi */
+    main p {
+        font-size: 17px;
+        line-height: 1.5;
     }
 
     /* Knapper */
@@ -935,7 +1009,7 @@ body.menu-open {
     }
 
     .desktop-nav a {
-        font-size: var(--font-size-body);
+        font-size: 13px;
         white-space: nowrap;
     }
 
@@ -946,6 +1020,7 @@ body.menu-open {
     /* Footer */
     .site-footer {
         padding-top: 75px;
+        font-size: 13px;
     }
 
     .footer-content {
@@ -964,7 +1039,7 @@ body.menu-open {
     }
 
     .site-footer h2 {
-        font-size: 16px;
+        font-size: 15px;
         margin-bottom: 24px;
     }
 
@@ -1013,6 +1088,160 @@ body.menu-open {
     /* Frederik slut her */
 
     /* Freja start her */
+    /* Image comparison slider */
+    .img-comp-container {
+        height: 500px;
+    }
+
+    .img-comp-slider {
+        left: -25px;
+        width: calc(100% + 50px);
+    }
+
+    .img-comp-slider::-webkit-slider-thumb {
+        width: 50px;
+        height: 50px;
+    }
+
+    .img-comp-slider::-moz-range-thumb {
+        width: 50px;
+        height: 50px;
+    }
+
+    /* Introduktion */
+    .values-intro .page-title {
+        font-size: var(--h1-large);
+        max-width: 70%;
+        margin-top: var(--largePadding);
+    }
+
+    .values-intro p {
+        max-width: 50%;
+    }
+
+    .values-intro {
+        isolation: auto;
+    }
+
+    /* Dekorative illustrationer */
+    .values-intro::after {
+        top: 60px;
+        right: calc(-1 * var(--pagePadding));
+        width: 350px;
+        height: 500px;
+        z-index: -1;
+    }
+
+    .value-columns::after {
+        right: auto;
+        left: calc(-1 * var(--pagePadding));
+        bottom: -600px;
+        width: 250px;
+        height: 400px;
+        background-position: left bottom;
+    }
+
+    /* Værkstedernes værdier */
+    .workshop-values {
+        position: relative;
+        z-index: 1;
+    }
+
+    .workshop-values,
+    .value-development,
+    .location-section {
+        margin-block: var(--largePadding);
+    }
+
+    .workshop-values .value-article>p {
+        max-width: 60%;
+    }
+
+    .value-gallery {
+        gap: var(--smallPadding);
+        margin-top: var(--mediumPadding);
+    }
+
+    .value-columns {
+        gap: var(--mediumPadding);
+    }
+
+    .value-split {
+        gap: var(--smallPadding);
+    }
+
+    .value-split img {
+        aspect-ratio: 4 / 3;
+    }
+
+    /* Tab bar */
+    .location-tabs {
+        margin-bottom: var(--mediumPadding);
+    }
+
+    .location-tabs button {
+        padding: 16px;
+    }
+
+    /* Værkstedets indhold */
+    .location-content {
+        grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+        grid-template-areas:
+            "heading image"
+            "description image"
+            "description opening";
+        grid-template-rows: auto auto 1fr;
+        column-gap: var(--mediumPadding);
+        row-gap: var(--mediumPadding);
+        align-items: start;
+    }
+
+    .location-heading {
+        grid-area: heading;
+    }
+
+    .location-heading p {
+        color: var(--blue);
+    }
+
+    .location-description {
+        grid-area: description;
+    }
+
+    .location-heading h2 {
+        font-size: 35px;
+    }
+
+    .location-image {
+        grid-area: image;
+        aspect-ratio: 9 / 10;
+    }
+
+    /* Åbningstider på desktop */
+    .location-opening-desktop {
+        grid-area: opening;
+        display: block;
+    }
+
+    .location-opening-desktop h2 {
+        margin-bottom: var(--smallPadding);
+    }
+
+    .location-opening-desktop i {
+        margin-left: 12px;
+    }
+
+    .location-opening-desktop .opening-hours {
+        background-color: white;
+        padding: 12px;
+        border-radius: 8px;
+        color: var(--blue);
+    }
+
+    /* Skjul accordions på desktop */
+    .location-section .accordion {
+        display: none;
+    }
 
     /* Freja slut her */
 }

@@ -1,7 +1,13 @@
 import TheHeader from "../components/TheHeader.js";
 import TheFooter from "../components/TheFooter.js";
 import WorkshopCard from "../components/workshop-card.js";
-import { initComparison, fetchLocations } from "./vaerksteder.js";
+import {
+    initComparison,
+    fetchLocations,
+    ugedage,
+    formatOpeningHours,
+    groupOpeningHours
+} from "./vaerksteder.js";
 
 const { createApp } = Vue;
 
@@ -19,6 +25,7 @@ createApp({
             // Værksteder
             locations: [],
             selectedLocation: null,
+            ugedage: ugedage,
 
             // Workshops
             workshops: [
@@ -40,7 +47,13 @@ createApp({
         };
     },
 
+    methods: {
+        formatOpeningHours,
+        groupOpeningHours,
+    },
+
     async mounted() {
+        console.log("Ugedage:", this.ugedage);
         // Initialiser image comparison slider
         if (document.querySelector(".img-comp-container")) {
             initComparison();
