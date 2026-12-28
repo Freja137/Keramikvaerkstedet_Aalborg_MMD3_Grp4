@@ -11,22 +11,173 @@
     <link rel="stylesheet" href="./assets/css/style.css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <script src="https://unpkg.com/vue@3/dist/vue.global.js" defer></script>
-    <script type="module" src="./assets/js/app.js" defer></script>
+    <script type="module" src="./assets/js/app.js"></script>
+    <script type="module" src="./assets/js/keramik_to_go.js"></script>
 </head>
 
 <body>
     <div id="app">
         <the-header></the-header>
-        <main>
-            <section class="hero hero-to-go">
-                <div class="hero-content">
-                    <h1>Få keramikoplevelsen <span>hjemme hos dig</span></h1>
-                </div>
+
+        <main class="togo-page">
+
+            <!-- Hero -->
+            <section class="togo-hero">
+                <video src="./assets/img/hjemme-kit-hero.mp4" autoplay muted loop playsinline>
+                </video>
             </section>
+
             <div class="page-content">
-                <!-- Sidens indhold skrives her -->
+
+                <!-- Introduktion -->
+                <section class="togo-intro">
+                    <img class="togo-intro-image" src="./assets/img/image_1094.webp" alt="Kreativt arbejde med keramik">
+
+                    <div class="togo-intro-text">
+                        <h1 class="page-title">
+                            Få keramikoplevelsen
+                            <span>hjemme hos dig</span>
+                        </h1>
+
+                        <p>
+                            Tag den kreative oplevelse med hjem.
+                            Med pakken får du alt, hvad du behøver
+                            for at udfolde din kreativitet og
+                            fordybe dig i keramik i dit eget tempo
+                            og i dine egne omgivelser.
+                        </p>
+                    </div>
+                </section>
+
+                <!-- Hvad får jeg med? -->
+                <section class="togo-products">
+                    <h2>Hvad får jeg med?</h2>
+
+                    <div class="togo-product-grid">
+
+                        <article class="togo-product">
+                            <img src="./assets/img/pakke.webp" alt="Keramik To-Go-pakken">
+
+                            <h3>Keramik To-Go</h3>
+
+                            <p>
+                                Den fulde oplevelse – ler,
+                                værktøj og vejledning.
+                            </p>
+                        </article>
+
+                        <article class="togo-product">
+                            <img src="./assets/img/vaerktoej.webp" alt="Værktøj til at forme ler">
+
+                            <h3>Værktøjskasse</h3>
+
+                            <p>
+                                Alt det værktøj, du skal bruge
+                                til at forme og skære.
+                            </p>
+                        </article>
+
+                        <article class="togo-product">
+                            <img src="./assets/img/ler.webp" alt="Ler klar til at blive formet">
+
+                            <h3>Lerpakke</h3>
+
+                            <p>
+                                500 g ler, klar til at blive formet.
+                            </p>
+                        </article>
+
+                    </div>
+                </section>
+
+                <!-- Sådan gør du -->
+                <section class="togo-process">
+                    <h2>Sådan gør du</h2>
+
+                    <div class="togo-process-grid">
+
+                        <article class="togo-step">
+                            <div class="togo-step-heading">
+                                <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+
+                                <h3>Køb online og afhent</h3>
+                            </div>
+
+                            <p>
+                                Bestil dit Keramik To-Go online,
+                                og hent det i vores butik i Nørregade.
+                                Kassen indeholder alt, hvad du skal
+                                bruge for at komme godt i gang
+                                med dit keramikprojekt.
+                            </p>
+                        </article>
+
+                        <article class="togo-step">
+                            <div class="togo-step-heading">
+                                <i class="fa-solid fa-hands-holding"></i>
+
+                                <h3>Tid til at skabe</h3>
+                            </div>
+
+                            <p>
+                                Tag kreativiteten med dig – hjem,
+                                i sommerhuset, ud i haven eller
+                                et sted i naturen, hvor du finder
+                                ro og får inspiration. Form dit
+                                keramik i dit eget tempo, lige
+                                dér hvor du har lyst til at skabe.
+                            </p>
+                        </article>
+
+                        <article class="togo-step">
+                            <div class="togo-step-heading">
+                                <i class="fa-solid fa-box-open" aria-hidden="true"></i>
+
+                                <h3>Aflever og lad os klare resten</h3>
+                            </div>
+
+                            <p>
+                                Når dit keramik er helt tørt,
+                                afleverer du det tilbage til os.
+                                Du vælger den glasur, du ønsker,
+                                og så sørger vi for glasering
+                                og brænding. Når dit keramik
+                                er færdigt til brug, giver vi
+                                dig besked.
+                            </p>
+                        </article>
+
+                    </div>
+                </section>
+
+                <!-- Bliv inspireret -->
+                <section class="togo-inspiration">
+                    <h2>Bliv inspireret</h2>
+                    <p>Med vores Keramik To-Go får du 500 g ler – nok til at skabe én lidt større ting eller flere små
+                        projekter.</p>
+                    <div class="togo-slider">
+                        <div class="togo-gallery">
+                            <img src="./assets/img/05-boelget-fad.webp" alt="Håndformet keramikskål">
+                            <img src="./assets/img/01-urtepinde.webp" alt="Keramikkop">
+                            <img src="./assets/img/02-ansigtskrukke.webp" alt="Håndformet keramikfigur">
+                            <img src="./assets/img/03-ansigtsskulptur.webp" alt="Kreativ keramik">
+                            <img src="./assets/img/04-turkis-kop.webp" alt="Håndformet keramikskål">
+                            <img src="./assets/img/06-lysestage.webp" alt="Håndformet lysestage">
+                            <img src="./assets/img/07-perforeret-skaal.webp" alt="Håndformet perforeret skål">
+                            <img src="./assets/img/08-fisk.webp" alt="Håndformet fisk">
+                        </div>
+                        <button class="togo-arrow togo-prev" type="button" aria-label="Forrige billede">
+                            <i class="fa-solid fa-chevron-left"></i>
+                        </button>
+                        <button class="togo-arrow togo-next" type="button" aria-label="Næste billede">
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </section>
+
             </div>
         </main>
+
         <the-footer></the-footer>
     </div>
 </body>

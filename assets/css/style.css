@@ -926,10 +926,220 @@ body.menu-open {
     text-align: right;
 }
 
+/* ----- Keramik To-Go ----- */
+
+/* Hero */
+.togo-hero {
+    width: 100%;
+    height: 250px;
+    overflow: hidden;
+}
+
+.togo-hero video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.togo-intro,
+.togo-products,
+.togo-process,
+.togo-inspiration {
+    margin-block: var(--mediumPadding);
+}
+
+.togo-intro {
+    margin-top: var(--smallPadding);
+}
+
+/* Generel typografi */
+.togo-page h2 {
+    color: var(--blue);
+    font-size: var(--h2-size);
+    margin-bottom: var(--smallPadding);
+}
+
+.togo-page h3 {
+    color: var(--blue);
+    font-size: var(--h3-size);
+}
+
+.togo-page p {
+    line-height: 1.5;
+}
+
+/* Illustrationer */
+.togo-page .page-content {
+    position: relative;
+    isolation: isolate;
+}
+
+.togo-intro,
+.togo-inspiration {
+    position: relative;
+}
+
+.togo-intro::after {
+    content: "";
+    position: absolute;
+    bottom: -120px;
+    right: calc(-2 * var(--pagePadding));
+    width: 140px;
+    height: 180px;
+    background-image: url("../img/Artboard\ 37.svg");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: right bottom;
+    opacity: 0.4;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.togo-inspiration::after {
+    content: "";
+    position: absolute;
+    top: -40px;
+    right: calc(-1 * var(--pagePadding));
+    width: 110px;
+    height: 180px;
+    background-image: url("../img/Artboard\ 41.svg");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: right top;
+    opacity: 0.4;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* Introduktion */
+.togo-intro-image {
+    display: none;
+}
+
+.togo-intro .page-title {
+    margin: 0 0 var(--smallPadding);
+}
+
+.togo-intro .page-title span {
+    display: block;
+    color: var(--yellow);
+}
+
+/* Hvad får jeg med? */
+.togo-product-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 60px;
+}
+
+.togo-product img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.togo-product h3 {
+    margin-top: 15px;
+    margin-bottom: 8px;
+}
+
+.togo-product p {
+    margin: 0;
+}
+
+/* Sådan gør du */
+.togo-process-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--mediumPadding);
+}
+
+.togo-step-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.togo-step-heading i {
+    color: var(--yellow);
+    font-size: var(--h3-size);
+}
+
+.togo-step-heading h3 {
+    margin: 0;
+}
+
+.togo-step p {
+    margin: 0;
+}
+
+/* Bliv inspireret */
+.togo-gallery {
+    display: flex;
+    gap: 15px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+}
+
+.togo-gallery::-webkit-scrollbar {
+    display: none;
+}
+
+.togo-gallery img {
+    display: block;
+    flex: 0 0 100%;
+    width: 100%;
+    min-width: 0;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    scroll-snap-align: start;
+    border-radius: 8px;
+}
+
+.togo-slider {
+    position: relative;
+}
+
+.togo-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: var(--yellow);
+    font-size: var(--h3-size);
+    cursor: pointer;
+    padding: 12px;
+    z-index: 2;
+}
+
+.togo-prev {
+    left: 0;
+}
+
+.togo-next {
+    right: 0;
+}
+
+.togo-arrow:focus-visible {
+    outline: 2px solid var(--yellow);
+    border-radius: 4px;
+}
+
 /* Freja slut her */
 
 /* ----- Media queries ----- */
 @media (min-width: 768px) {
+    :root {
+        --pagePadding: 40px;
+    }
+
     .workshop-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 24px;
@@ -969,17 +1179,83 @@ body.menu-open {
         max-width: 60%;
     }
 
+    /* ----- Keramik To-Go ----- */
+
+    /* Hero */
+    .togo-hero {
+        height: 350px;
+    }
+
+    /* Introduktion */
+    .togo-intro {
+        display: grid;
+        grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+        align-items: start;
+        gap: var(--smallPadding);
+        margin-top: var(--mediumPadding);
+    }
+
+    .togo-intro-image {
+        display: block;
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        object-fit: cover;
+        border-radius: 8px;
+    }
+
+    .togo-intro .page-title {
+        font-size: 32px;
+    }
+
+    /* Hvad får jeg med? */
+    .togo-product-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: var(--smallPadding);
+    }
+
+    .togo-product img {
+        aspect-ratio: 6 / 5;
+    }
+
+    /* Sådan gør du */
+    .togo-process-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: var(--smallPadding);
+    }
+
+    .togo-step-heading {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    /* Bliv inspireret */
+    .togo-gallery {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        overflow: visible;
+        scroll-snap-type: none;
+    }
+
+    .togo-gallery img {
+        aspect-ratio: 1 / 1;
+    }
+
+    .togo-arrow {
+        display: none;
+    }
+
     /* Freja slut her */
 }
 
 @media (min-width: 1240px) {
     :root {
-        --pagePadding: 100px;
+        --pagePadding: 150px;
+        --max-width: 1300px;
     }
 
     /* Typografi */
     main p {
-        font-size: 17px;
+        font-size: 16px;
         line-height: 1.5;
     }
 
@@ -1241,6 +1517,132 @@ body.menu-open {
     /* Skjul accordions på desktop */
     .location-section .accordion {
         display: none;
+    }
+
+    /* ----- Keramik To-Go ----- */
+
+    /* Hero */
+    .togo-hero {
+        height: 550px;
+    }
+
+    /* Afstand mellem sektionerne */
+    .togo-intro,
+    .togo-products,
+    .togo-process,
+    .togo-inspiration {
+        margin-block: var(--largePadding);
+    }
+
+    /* Introduktion */
+    .togo-intro {
+        gap: var(--mediumPadding);
+        margin-top: var(--mediumPadding);
+    }
+
+    .togo-intro-image {
+        aspect-ratio: 9 / 8;
+    }
+
+    .togo-intro .page-title {
+        font-size: clamp(40px, 4vw, var(--h1-large));
+    }
+
+    .togo-intro-text p {
+        max-width: 60ch;
+    }
+
+    /* Hvad får jeg med? */
+    .togo-product-grid {
+        align-items: start;
+    }
+
+    .togo-product:nth-child(2) {
+        margin-top: var(--largePadding);
+    }
+
+    /* Sådan gør du */
+    .togo-step-heading {
+        gap: var(--smallPadding);
+        margin-bottom: var(--smallPadding);
+    }
+
+    .togo-step-heading i {
+        font-size: 32px;
+    }
+
+    /* Bliv inspireret */
+    .togo-gallery {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-template-rows: repeat(12, 35px);
+        grid-auto-flow: column;
+        gap: 15px;
+        overflow: hidden;
+    }
+
+    .togo-gallery img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+        aspect-ratio: auto;
+        object-fit: cover;
+        margin: 0;
+        border-radius: 8px;
+    }
+
+    /* Første kolonne */
+    .togo-gallery img:nth-child(1) {
+        grid-row: span 7;
+    }
+
+    .togo-gallery img:nth-child(2) {
+        grid-row: span 5;
+    }
+
+    /* Anden kolonne */
+    .togo-gallery img:nth-child(3) {
+        grid-row: span 4;
+    }
+
+    .togo-gallery img:nth-child(4) {
+        grid-row: span 8;
+    }
+
+    /* Tredje kolonne */
+    .togo-gallery img:nth-child(5) {
+        grid-row: span 6;
+    }
+
+    .togo-gallery img:nth-child(6) {
+        grid-row: span 6;
+    }
+
+    /* Fjerde kolonne */
+    .togo-gallery img:nth-child(7) {
+        grid-row: span 5;
+    }
+
+    .togo-gallery img:nth-child(8) {
+        grid-row: span 7;
+    }
+
+    /* Illustrationer */
+    .togo-intro::after {
+        width: 350px;
+        height: 350px;
+        bottom: -260px;
+        right: calc(-1.5 * var(--pagePadding));
+    }
+
+    .togo-inspiration::after {
+        width: 220px;
+        height: 300px;
+        top: -60px;
+        left: calc(-1.5 * var(--pagePadding));
+        right: auto;
+        background-position: left top;
     }
 
     /* Freja slut her */
